@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import "tailwindcss";
+
+* {
+  font-family: "Montserrat", sans-serif;
+}
+
+html{
+  scroll-behavior: smooth;
+}
+
+/* Hide default cursor */
+/* * {
+  cursor: none;
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #007bff;
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+}
+
+.cursor-ring {
+  width: 32px;
+  height: 32px;
+  border: 2px solid #007bff;
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.cursor-hover {
+  transform: translate(-50%, -50%) scale(1.6);
+  border-color: #0056b3;
+} */
+
+
+/* ===== Liquid Glass Utilities ===== */
+
+.glass {
+  background: var(--surface);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border);
+}
+
+.glass-soft {
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+
+
+
+
+
+
+/* ===== THEME TOKENS ===== */
+
+:root {
+  --bg: #f8fafc;
+  --surface: rgba(255, 255, 255, 0.6);
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --accent: #2563eb;
+}
+
+/* Dark Theme */
+.dark {
+  --bg: #0b0f19;
+  --surface: rgba(20, 20, 25, 0.6);
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --border: #1f2933;
+  --accent: #60a5fa;
+}
+
+/* Apply globally */
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+:root {
+  --surface-strong: #ffffff;
+  --surface-soft: rgba(255, 255, 255, 0.6);
+}
+
+.dark {
+  --surface-strong: #0f141c;
+  --surface-soft: rgba(20, 24, 34, 0.8);
+}

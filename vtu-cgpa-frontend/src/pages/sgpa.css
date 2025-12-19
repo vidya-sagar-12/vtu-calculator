@@ -1,0 +1,38 @@
+/* =========================
+   PRINT CONFIG (SGPA ONLY)
+   ========================= */
+
+@media print {
+
+  /* Hide everything */
+  body * {
+    visibility: hidden;
+  }
+
+  /* Show only print section */
+  #print-section,
+  #print-section * {
+    visibility: visible;
+  }
+
+  /* Position print section properly */
+  #print-section {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 20px;
+  }
+}
+
+@keyframes modalIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
