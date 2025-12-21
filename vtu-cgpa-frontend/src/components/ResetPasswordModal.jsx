@@ -109,7 +109,7 @@ export default function ResetPasswordModal({ onClose, onSuccess, presetEmail = n
 
         <button
           onClick={onClose}
-          className="text-sm text-gray-500 mt-3"
+          className="block mx-auto text-md align-center text-red-500 mt-3 cursor-pointer"
         >
           Cancel
         </button>

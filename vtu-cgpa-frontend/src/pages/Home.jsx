@@ -404,7 +404,8 @@ export default function Home() {
       {/* ================= FOOTER ================= */}
       <footer className="relative z-10 border-t border-[var(--border)] py-10 text-center text-[var(--muted)] font-mono text-sm">
         <p>Built with React • Node • VTU Accurate</p>
-        <p>Designed for Engineers</p>
+        <p>Designed for Engineers </p>
+        <p>An Idea of Bhoomika, Implemented by an Engineer</p>
       </footer>
     </div>
   );

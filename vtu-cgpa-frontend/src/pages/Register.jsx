@@ -1,8 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import api from "../api/api";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { useEffect } from "react";
 import toast from "react-hot-toast";
 
 export default function Register() {
@@ -14,28 +13,27 @@ export default function Register() {
     branch: "",
   });
 
+  const [showOTP, setShowOTP] = useState(false);
+  const [otp, setOtp] = useState("");
+  const [userId, setUserId] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [timer, setTimer] = useState(60);
+
+  const { login } = useAuth();
+  const navigate = useNavigate();
+
+  // 🔐 Strong password check
   const isStrongPassword = (password) => {
     const regex =
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
     return regex.test(password);
   };
 
-
-  const [showOTP, setShowOTP] = useState(false);
-  const [otp, setOtp] = useState("");
-  const [userId, setUserId] = useState(null);
-  const [message, setMessage] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [timer, setTimer] = useState(60);
-
-
-  const { login } = useAuth();
-  const navigate = useNavigate();
-
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
+  // ⏱ OTP timer
   useEffect(() => {
     if (!showOTP) return;
 
@@ -47,57 +45,59 @@ export default function Register() {
     return () => clearInterval(interval);
   }, [showOTP]);
 
-
-  // 🔹 REGISTER
+  // 📝 REGISTER → SEND OTP
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setMessage("");
     setLoading(true);
 
     if (!isStrongPassword(form.password)) {
-      setMessage(
-        "Password must be at least 8 characters and include uppercase, lowercase, number, and special character"
+      toast.error(
+        "Password must be at least 8 characters with uppercase, lowercase, number & special character"
       );
+      setLoading(false);
       return;
     }
 
     try {
+      toast.loading("Sending OTP...", { id: "register" });
+
       const res = await api.post("/auth/register", form);
 
-      // 🔥 OPEN OTP POPUP
+      toast.success("OTP sent to your email", { id: "register" });
+
       setUserId(res.data.userId);
       setShowOTP(true);
-      setMessage("OTP sent to your email");
     } catch (err) {
-      setMessage(err.response?.data?.message || "Registration failed");
+      toast.error(err.response?.data?.message || "Registration failed", {
+        id: "register",
+      });
     } finally {
       setLoading(false);
     }
   };
 
-  // 🔹 VERIFY OTP + AUTO LOGIN
+  // 🔐 VERIFY OTP → AUTO LOGIN
   const verifyOTP = async () => {
     if (!otp) {
       toast.error("Please enter OTP");
       return;
     }
-  
+
     try {
       toast.loading("Verifying OTP...", { id: "otp" });
-  
+
       const res = await api.post("/auth/verify-email-otp", {
         userId,
         otp,
       });
-  
-      // ✅ SUCCESS TOAST (REGISTER + LOGIN)
+
       toast.success(
         res.data.user.role === "admin"
           ? "Welcome Admin 👋"
-          : "Logged in successfully 🎉",
-        { id: "login" }
+          : "Registered & logged in successfully 🎉",
+        { id: "otp" }
       );
-  
+
       login(res.data.user, res.data.token);
       navigate("/");
     } catch (err) {
@@ -106,38 +106,27 @@ export default function Register() {
       });
     }
   };
-  
 
   // 🔁 RESEND OTP
   const resendOTP = async () => {
     try {
       toast.loading("Resending OTP...", { id: "resend" });
 
-      await api.post("/auth/resend-email-otp", {
-        userId,
-      });
+      await api.post("/auth/resend-email-otp", { userId });
 
       toast.success("OTP resent successfully", { id: "resend" });
-      setTimer(60); // restart timer
+      setTimer(60);
     } catch (err) {
-      toast.error(
-        err.response?.data?.message || "Failed to resend OTP",
-        { id: "resend" }
-      );
+      toast.error(err.response?.data?.message || "Failed to resend OTP", {
+        id: "resend",
+      });
     }
   };
-
 
   return (
     <>
       <div className="max-w-md mx-auto mt-20 p-6 border rounded">
-        <h2 className="text-xl font-bold mb-4">Register</h2>
-
-        {message && (
-          <p className="text-center text-sm mb-3 text-red-600">
-            {message}
-          </p>
-        )}
+        <h2 className="text-xl font-bold mb-4">Create an account</h2>
 
         <form onSubmit={handleSubmit} className="space-y-3">
           {["name", "usn", "email", "password", "branch"].map((field) => (
@@ -164,17 +153,14 @@ export default function Register() {
 
           <p className="text-center">
             Already have an account?{" "}
-            <Link
-              to="/login"
-              className="text-blue-600 font-medium"
-            >
+            <Link to="/login" className="text-blue-600 font-medium">
               Login
             </Link>
           </p>
         </form>
       </div>
 
-      {/* 🔐 OTP POPUP */}
+      {/* 🔐 OTP MODAL */}
       {showOTP && (
         <div className="fixed inset-0 bg-black/40 flex items-center justify-center">
           <div className="bg-white p-6 rounded-xl w-80">
@@ -197,7 +183,7 @@ export default function Register() {
             <button
               disabled={timer > 0}
               onClick={resendOTP}
-              className="text-sm text-blue-600 mt-2 disabled:text-gray-400"
+              className="text-sm text-blue-600 mb-3 disabled:text-gray-400"
             >
               {timer > 0 ? `Resend OTP in ${timer}s` : "Resend OTP"}
             </button>
