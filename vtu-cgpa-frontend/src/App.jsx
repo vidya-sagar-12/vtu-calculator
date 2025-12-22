@@ -40,8 +40,8 @@ function AppContent() {
 
   return (
     <>
-      {/* <Cursor />
-      <Loader loading={loading} /> */}
+      {/* <Cursor /> */}
+      {/* <Loader loading={loading} /> */}
       <Navbar />
       <Toaster position="top-right" />
 

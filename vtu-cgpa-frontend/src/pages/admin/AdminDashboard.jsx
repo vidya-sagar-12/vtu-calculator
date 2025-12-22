@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 export default function AdminDashboard() {
   return (
-    <div className="max-w-5xl mx-auto px-4 py-10 text-[var(--text)]">
+    <div className="max-w-5xl mx-auto px-4 py-30 text-[var(--text)]">
 
       {/* Header */}
       <h1 className="text-2xl font-bold mb-8 flex items-center gap-3">

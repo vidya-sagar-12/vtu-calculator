@@ -1,9 +1,7 @@
 const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
-const crypto = require("crypto");
-const { isDisposableEmail, hasMXRecord } = require("../utils/emailUtils");
-const { sendVerificationEmail, sendOTPEmail } = require("../utils/sendEmail");
+const { sendOTPEmail } = require("../utils/sendEmail");
 const OtpVerification = require("../models/OtpVerification");
 
 /* Generate JWT */
@@ -283,6 +281,44 @@ exports.login = async (req, res) => {
     console.error("Login error:", error);
     res.status(500).json({
       message: "Server error during login",
+    });
+  }
+};
+
+//Update Profile
+exports.updateProfile = async (req, res) => {
+  try {
+    const { name, branch } = req.body;
+
+    // Validation
+    if (!name || !branch) {
+      return res.status(400).json({
+        message: "Name and branch are required"
+      });
+    }
+
+    // Update only allowed fields
+    const updatedUser = await User.findByIdAndUpdate(
+      req.user.id,
+      { name, branch },
+      { new: true }
+    ).select("-password");
+
+    if (!updatedUser) {
+      return res.status(404).json({
+        message: "User not found"
+      });
+    }
+
+    res.status(200).json({
+      message: "Profile updated successfully",
+      user: updatedUser
+    });
+
+  } catch (error) {
+    console.error("Update profile error:", error);
+    res.status(500).json({
+      message: "Server error"
     });
   }
 };

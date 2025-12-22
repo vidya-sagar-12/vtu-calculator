@@ -15,7 +15,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="sticky top-4 z-50 flex justify-center overflow-visible">
+    <nav className="w-full fixed top-4 z-50 flex justify-center overflow-visible">
       {/* Floating Pill */}
       <div
         className="glass 

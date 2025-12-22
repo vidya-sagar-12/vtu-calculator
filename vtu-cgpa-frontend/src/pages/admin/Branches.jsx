@@ -44,7 +44,7 @@ export default function Branches() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8">
+    <div className="max-w-4xl mx-auto px-4 py-30">
       <h2 className="text-2xl font-bold mb-6 flex items-center gap-3">
         <Link to="/admin" reloadDocument>
           <ArrowLeft size={25} color="#007bff" />

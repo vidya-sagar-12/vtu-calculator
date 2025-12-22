@@ -39,7 +39,7 @@ export default function Home() {
       <div className="absolute -top-40 -right-40 w-[600px] h-[600px] bg-blue-00/40 rounded-full blur-[180px]" />
 
       {/* ================= HERO ================= */}
-      <section className="relative z-10 max-w-7xl mx-auto px-6 py-28 text-center">
+      <section className="relative z-10 max-w-7xl mx-auto px-6 py-27 text-center">
         {/* Left gradient */}
         <div className="absolute -top-64 -left-64 w-[700px] h-[700px]
                   bg-gradient-to-r from-blue-500/40 to-transparent
@@ -56,7 +56,7 @@ export default function Home() {
           </p>
 
           <motion.h1
-            className="text-[1.3rem] md:text-[3.0rem] lg:text-[4.0rem]
+            className="text-[1.6rem] md:text-[2.5rem] lg:text-[4.0rem]
              font-extrabold uppercase leading-[1.05]
              tracking-tight text-center"
             initial="hidden"
@@ -119,18 +119,18 @@ export default function Home() {
           </p>
 
           {/* Status Panel */}
-          <div className="inline-block border border-[var(--border)] rounded-xl p-4 font-mono text-sm mb-10 glass">
+          <div className="inline-block border rounded-xl p-4 font-mono text-[0.85rem] md:text-[0.95rem] lg:text-[1.0rem] mb-10 glass">
             <div>STATUS: <span className="text-green-500">ONLINE</span></div>
             <div>LATENCY: 0.02s</div>
             <div>VERSION: v2.1.0</div>
           </div>
 
           {/* CTA */}
-          <div className="flex justify-center gap-6">
+          <div className="flex justify-center gap-6 text-[0.7rem] md:text-[1.0rem] lg:text-[1.0rem]">
             <Link
               to="/sgpa"
               className="px-8 py-3 rounded-xl bg-[var(--accent)] text-white
-                       hover:scale-105 hover:shadow-[0_0_25px_rgba(59,130,246,0.4)]
+                       hover:scale-105 hover:bg-white/10 hover:text-black hover:shadow-[0_0_25px_rgba(59,130,246,0.4)]
                        transition"
             >
               Calculate SGPA
@@ -138,8 +138,8 @@ export default function Home() {
 
             <Link
               to="/cgpa"
-              className="px-8 py-3 rounded-xl border border-[var(--border)]
-                       hover:bg-white/10 transition"
+              className="px-8 py-3 rounded-xl bg-[var(--accent)] text-white
+                       hover:bg-white/10 hover:text-black hover:scale-105 hover:shadow-[0_0_25px_rgba(59,130,246,0.4)] transition"
             >
               Calculate CGPA
             </Link>
@@ -290,7 +290,7 @@ export default function Home() {
           </motion.div>
         </div>
 
-        <div className="relative grid md:grid-cols-4 gap-16 text-center mt-24">
+        <div className="relative grid md:grid-cols-4 gap-16 text-center mt-24 cursor-pointer">
           {[
             "Select Scheme",
             "Choose Semester",
@@ -393,7 +393,7 @@ export default function Home() {
                 <span className="transition-transform group-open:rotate-180">↓</span>
               </summary>
               <p className="mt-4 text-[var(--muted)]">
-                Explanation will appear here in a clear, concise format.
+                Explanation will appear here in a clear, concise format.loremipsum
               </p>
             </details>
           ))}
@@ -405,7 +405,6 @@ export default function Home() {
       <footer className="relative z-10 border-t border-[var(--border)] py-10 text-center text-[var(--muted)] font-mono text-sm">
         <p>Built with React • Node • VTU Accurate</p>
         <p>Designed for Engineers </p>
-        <p>An Idea of Bhoomika, Implemented by an Engineer</p>
       </footer>
     </div>
   );
