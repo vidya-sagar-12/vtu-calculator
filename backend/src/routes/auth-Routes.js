@@ -1,13 +1,12 @@
 const express = require("express");
-const { register, login, verifyEmail, verifyEmailOTP,
-    resendEmailOTP, resetPasswordWithOTP, sendResetPasswordOTP
+const { login, verifyEmailOTP,
+    resendEmailOTP, resetPasswordWithOTP, sendResetPasswordOTP, requestOtp
 } = require("../controllers/auth-controller");
 
 const router = express.Router();
 
-router.post("/register", register);
+router.post("/request-otp", requestOtp);
 router.post("/login", login);
-router.get("/verify-email", verifyEmail);
 router.post("/verify-email-otp", verifyEmailOTP);
 router.post("/resend-email-otp", resendEmailOTP);
 router.post("/reset-password-otp", sendResetPasswordOTP);

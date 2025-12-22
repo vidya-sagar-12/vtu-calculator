@@ -61,7 +61,7 @@ export default function Register() {
     try {
       toast.loading("Sending OTP...", { id: "register" });
 
-      const res = await api.post("/auth/register", form);
+      const res = await api.post("/auth/request-otp", form);
 
       toast.success("OTP sent to your email", { id: "register" });
 
@@ -87,7 +87,7 @@ export default function Register() {
       toast.loading("Verifying OTP...", { id: "otp" });
 
       const res = await api.post("/auth/verify-email-otp", {
-        userId,
+        email: form.email,
         otp,
       });
 
@@ -112,8 +112,9 @@ export default function Register() {
     try {
       toast.loading("Resending OTP...", { id: "resend" });
 
-      await api.post("/auth/resend-email-otp", { userId });
-
+      api.post("/auth/resend-email-otp", {
+        email: form.email
+      });
       toast.success("OTP resent successfully", { id: "resend" });
       setTimer(60);
     } catch (err) {

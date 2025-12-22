@@ -32,15 +32,9 @@ const userSchema = new mongoose.Schema(
       enum: ["student", "admin"],
       default: "student"
     },
-    emailOTP: String,
-    emailOTPExpiry: Date,
     isEmailVerified: {
       type: Boolean,
       default: false,
-    },
-    otpAttempts: {
-      type: Number,
-      default: 0,
     },
     resetPasswordOTP: String,
     resetPasswordExpiry: Date,

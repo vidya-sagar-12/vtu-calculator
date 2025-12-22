@@ -38,7 +38,9 @@ export default function Profile() {
         <p><strong>Branch:</strong> {user.branch}</p>
         <button
           onClick={() => setShowReset(true)}
-          className="bg-red-600 text-white px-4 py-2 rounded"
+          className="bg-red-600 text-white px-4 py-2 rounded cursor-pointer hover:bg-red-500
+                   active:scale-[0.98]
+                   transition"
         >
           Reset Password
         </button>
