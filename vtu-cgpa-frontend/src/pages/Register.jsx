@@ -126,17 +126,39 @@ export default function Register() {
 
   return (
     <>
-      <div className="max-w-md mx-auto mt-20 p-6 border rounded">
-        <h2 className="text-xl font-bold mb-4">Create an account</h2>
+  <div className="min-h-screen bg-gray-50 flex flex-col">
 
-        <form onSubmit={handleSubmit} className="space-y-3">
+    {/* NAVBAR */}
+    <header className="w-full flex justify-center py-6">
+      <div className="w-[95%] max-w-6xl bg-white rounded-full shadow-md px-6 py-4 flex items-center justify-between">
+        <div className="text-xl font-bold">V</div>
+
+        <nav className="flex items-center gap-6 text-sm">
+          <span className="text-gray-600 cursor-pointer">SGPA</span>
+          <span className="text-gray-600 cursor-pointer">CGPA</span>
+          <span className="text-blue-600 font-medium cursor-pointer">
+            Login
+          </span>
+        </nav>
+      </div>
+    </header>
+
+    {/* REGISTER CARD */}
+    <div className="flex flex-1 items-center justify-center">
+      <div className="bg-white w-full max-w-md rounded-xl shadow-lg p-8">
+
+        <h2 className="text-2xl font-semibold text-center mb-6">
+          Create Account
+        </h2>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
           {["name", "usn", "email", "password", "branch"].map((field) => (
             <input
               key={field}
               name={field}
               type={field === "password" ? "password" : "text"}
-              placeholder={field.toUpperCase()}
-              className="w-full border px-3 py-2 rounded"
+              placeholder={field === "usn" ? "USN" : field.charAt(0).toUpperCase() + field.slice(1)}
+              className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
               value={form[field]}
               onChange={handleChange}
               required
@@ -147,12 +169,12 @@ export default function Register() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700"
+            className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition"
           >
             {loading ? "Sending OTP..." : "Register"}
           </button>
 
-          <p className="text-center">
+          <p className="text-sm text-center text-gray-600 mt-4">
             Already have an account?{" "}
             <Link to="/login" className="text-blue-600 font-medium">
               Login
@@ -160,44 +182,48 @@ export default function Register() {
           </p>
         </form>
       </div>
+    </div>
+  </div>
 
-      {/* 🔐 OTP MODAL */}
-      {showOTP && (
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center">
-          <div className="bg-white p-6 rounded-xl w-80">
-            <h3 className="text-lg font-semibold mb-3">
-              Verify your email
-            </h3>
+  {/* 🔐 OTP MODAL (UNCHANGED) */}
+  {showOTP && (
+    <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+      <div className="bg-white p-6 rounded-xl w-80 shadow-xl">
+        <h3 className="text-lg font-semibold mb-2">
+          Verify your email
+        </h3>
 
-            <p className="text-sm text-gray-600 mb-3">
-              Enter the OTP sent to your email
-            </p>
+        <p className="text-sm text-gray-600 mb-4">
+          Enter the OTP sent to your email
+        </p>
 
-            <input
-              type="text"
-              placeholder="6-digit OTP"
-              className="w-full border px-3 py-2 rounded mb-4"
-              value={otp}
-              onChange={(e) => setOtp(e.target.value)}
-            />
+        <input
+          type="text"
+          placeholder="6-digit OTP"
+          className="w-full border rounded-lg px-4 py-2 mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          value={otp}
+          onChange={(e) => setOtp(e.target.value)}
+        />
 
-            <button
-              disabled={timer > 0}
-              onClick={resendOTP}
-              className="text-sm text-blue-600 mb-3 disabled:text-gray-400"
-            >
-              {timer > 0 ? `Resend OTP in ${timer}s` : "Resend OTP"}
-            </button>
+        <button
+          disabled={timer > 0}
+          onClick={resendOTP}
+          className="text-sm text-blue-600 mb-4 disabled:text-gray-400"
+        >
+          {timer > 0 ? `Resend OTP in ${timer}s` : "Resend OTP"}
+        </button>
 
-            <button
-              onClick={verifyOTP}
-              className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
-            >
-              Verify & Continue
-            </button>
-          </div>
-        </div>
-      )}
-    </>
+        <button
+          onClick={verifyOTP}
+          className="w-full bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700"
+        >
+          Verify & Continue
+        </button>
+      </div>
+    </div>
+  )}
+</>
+
+
   );
 }

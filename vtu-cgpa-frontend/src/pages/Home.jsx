@@ -377,27 +377,52 @@ export default function Home() {
         </h2>
 
         <div className="relative glass rounded-[48px] divide-y">
-          {[
-            "What is CGPA?",
-            "What is SGPA?",
-            "How is CGPA calculated?",
-            "What is the VTU grading system?",
-            "Do I need an account to use the calculator?",
-            "Can I download results?",
-            "What if I face issues?",
-            "Is the website mobile-friendly?",
-          ].map(q => (
-            <details key={q} className="group p-8">
-              <summary className="flex justify-between text-lg font-medium cursor-pointer list-none">
-                {q}
-                <span className="transition-transform group-open:rotate-180">↓</span>
-              </summary>
-              <p className="mt-4 text-[var(--muted)]">
-                Explanation will appear here in a clear, concise format.loremipsum
-              </p>
-            </details>
-          ))}
-        </div>
+  {[
+    {
+      q: "What is CGPA?",
+      a: "CGPA (Cumulative Grade Point Average) represents your overall academic performance across all semesters. It is the weighted average of SGPA values based on credits."
+    },
+    {
+      q: "What is SGPA?",
+      a: "SGPA (Semester Grade Point Average) measures your performance in a single semester. It is calculated using the grades and credits of subjects in that semester."
+    },
+    {
+      q: "How is CGPA calculated?",
+      a: "CGPA is calculated by taking the sum of (SGPA × total credits of that semester) for all semesters and dividing it by the total credits across all semesters."
+    },
+    {
+      q: "What is the VTU grading system?",
+      a: "VTU follows a 10-point grading system where grades like O, A+, A, B+, etc. correspond to grade points from 10 to 4."
+    },
+    {
+      q: "Do I need an account to use the calculator?",
+      a: "No, you can calculate SGPA and CGPA without an account. However, creating an account allows you to save and view your calculation history."
+    },
+    {
+      q: "Can I download results?",
+      a: "Yes, once your SGPA or CGPA is calculated, you can download or print the result for future reference."
+    },
+    {
+      q: "What if I face issues?",
+      a: "If you face any issues, you can contact support through the help section or reach out via the provided contact details."
+    },
+    {
+      q: "Is the website mobile-friendly?",
+      a: "Yes, the website is fully responsive and works smoothly on mobiles, tablets, and desktops."
+    },
+  ].map(({ q, a }) => (
+    <details key={q} className="group p-8">
+      <summary className="flex justify-between text-lg font-medium cursor-pointer list-none">
+        {q}
+        <span className="transition-transform group-open:rotate-180">↓</span>
+      </summary>
+      <p className="mt-4 text-[var(--muted)] leading-relaxed">
+        {a}
+      </p>
+    </details>
+  ))}
+</div>
+
       </section>
 
 
